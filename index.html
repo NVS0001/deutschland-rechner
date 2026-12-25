@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutschland Rechner – Mietkosten & Kaution</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172033;font-family:Arial,sans-serif}
+header{background:#14263d;color:white;padding:45px 20px;text-align:center}
+main{max-width:1000px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+section{background:white;padding:24px;border-radius:16px;box-shadow:0 4px 20px #0000000a}
+label{display:block;margin:15px 0 6px}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+output{display:block;margin-top:22px;font-size:28px;font-weight:bold;color:#087f5b}
+footer{text-align:center;padding:30px;color:#64748b;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>Deutschland Rechner</h1>
+<p>Kostenlos. Einfach. Verständlich.</p>
+</header>
+<main>
+<section>
+<h2>Mietkostenrechner</h2>
+<label>Kaltmiete (€)</label>
+<input id="rent" type="number" min="0" value="700">
+<label>Nebenkosten (€)</label>
+<input id="costs" type="number" min="0" value="150">
+<output id="total"></output>
+<p>Monatliche Gesamtmiete</p>
+</section>
+<section>
+<h2>Kautionsrechner</h2>
+<label>Nettokaltmiete (€)</label>
+<input id="deposit" type="number" min="0" value="700">
+<output id="depositResult"></output>
+<p>Maximale Kaution bei regulärer Wohnraummiete: drei Nettokaltmieten.</p>
+</section>
+<section>
+<h2>Mietbudgetrechner</h2>
+<label>Nettoeinkommen (€)</label>
+<input id="income" type="number" min="0" value="2500">
+<label>Gewünschter Mietanteil (%)</label>
+<input id="share" type="number" min="0" max="100" value="30">
+<output id="budget"></output>
+<p>Persönliches monatliches Mietbudget</p>
+</section>
+</main>
+<footer>
+Deutschland Rechner · 2027<br>
+Unverbindliche Berechnungen. Keine Rechtsberatung.
+</footer>
+<script>
+const el=id=>document.getElementById(id);
+const n=id=>Math.max(0,Number(el(id).value)||0);
+const euro=v=>v.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+function update(){
+el('total').textContent=euro(n('rent')+n('costs'));
+el('depositResult').textContent=euro(n('deposit')*3);
+el('budget').textContent=euro(n('income')*Math.min(100,n('share'))/100);
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',update));
+update();
+</script>
+</body>
+</html>
